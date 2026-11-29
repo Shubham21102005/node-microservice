@@ -2,7 +2,7 @@ import {config} from "dotenv"
 import express from "express"
 import { resolve } from "node:path"
 import {AppError, errorHandler, httpLogger, logger, successResponse} from 'shared' 
-
+import authRoutes from './routes/auth.routes'
 config({path: resolve(process.cwd(),'.env')})
 
 config({path: resolve(process.cwd(), "../../.env")})
@@ -19,11 +19,18 @@ app.get("/health", (req,res )=>{
 
 })
 
+
+app.use('/auth', authRoutes)
+
+//should be at the end, below all routes 
 app.use((req,res,next )=>{
     next(new AppError(404, "Route not found"))
 })
 
 app.use(errorHandler)
+
+
+
 
 app.listen(PORT, ()=>{
     logger.info(`Auth service is running on PORT ${PORT}`)
