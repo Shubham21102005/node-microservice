@@ -6,6 +6,7 @@ import helmet from 'helmet'
 import rateLimit from 'express-rate-limit'
 import { AppError, errorHandler, httpLogger, logger, successResponse } from 'shared'
 import { createProxyMiddleware } from 'http-proxy-middleware'
+import { gatewayAuth } from './middleware/gatewayAuth'
 
 
 config({path: resolve(process.cwd(), '.env')})
@@ -36,6 +37,7 @@ app.get('/health', (req,res)=>{
 //proxy
 
 app.use('/auth',
+    gatewayAuth,
     createProxyMiddleware({
         target: AUTH_SERVICE_URL,
         changeOrigin: true,

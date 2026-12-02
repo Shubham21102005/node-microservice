@@ -1,13 +1,13 @@
 import {config} from "dotenv"
 import express from "express"
 import { resolve } from "node:path"
-import {AppError, errorHandler, httpLogger, logger, successResponse} from 'shared' 
+import {AppError, errorHandler, httpLogger, logger, requireGatewaySecret, successResponse} from 'shared' 
 import authRoutes from './routes/auth.routes'
 config({path: resolve(process.cwd(),'.env')})
 
 config({path: resolve(process.cwd(), "../../.env")})
 
-const PORT = process.env.PORT || 3001
+const PORT = process.env.AUTH_PORT || 3001
 
 const app = express()
 
@@ -20,7 +20,7 @@ app.get("/health", (req,res )=>{
 })
 
 
-app.use('/auth', authRoutes)
+app.use('/auth', requireGatewaySecret, authRoutes)
 
 //should be at the end, below all routes 
 app.use((req,res,next )=>{
